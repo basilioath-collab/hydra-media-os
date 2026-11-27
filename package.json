@@ -1,1 +1,51 @@
-{"name":"hydra-foundation","version":"0.1.0","private":true,"packageManager":"pnpm@11.25.0","engines":{"node":">=24 <25"},"scripts":{"dev":"next dev apps/web","build":"next build apps/web --webpack","start":"next start apps/web","worker":"tsx --env-file-if-exists=.env apps/worker/index.ts","lint":"eslint .","typecheck":"tsc --noEmit","test":"tsx --test tests/*.test.ts","test:integration":"bash scripts/test-db.sh","test:e2e":"playwright test","db:reset":"supabase db reset","db:seed":"psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f supabase/seed.sql"},"dependencies":{"@supabase/ssr":"0.12.7","@supabase/supabase-js":"2.119.2","csv-parse":"7.0.3","next":"16.4.6","openai":"7.65.0","pg":"8.23.1","react":"19.3.1","react-dom":"19.3.1","zod":"4.6.7"},"devDependencies":{"@playwright/test":"1.65.1","@tailwindcss/postcss":"4.3.5","@types/node":"24.10.0","@types/pg":"8.23.1","@types/react":"19.3.3","@types/react-dom":"19.3.0","eslint":"10.15.0","@typescript-eslint/parser":"8.74.0","@typescript-eslint/eslint-plugin":"8.74.0","tailwindcss":"4.3.5","tsx":"4.23.15","typescript":"5.9.3"}}
+{
+  "name": "hydra-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "next dev apps/web",
+    "build": "next build apps/web --webpack",
+    "start": "next start apps/web",
+    "worker": "tsx --env-file-if-exists=.env apps/worker/index.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:integration": "bash scripts/test-db.sh",
+    "test:e2e": "pnpm build:worker && tsx scripts/e2e-stack.mts",
+    "db:reset": "supabase db reset",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/db-admin.mts seed",
+    "db:owner": "tsx --env-file-if-exists=.env scripts/db-admin.mts owner",
+    "build:worker": "esbuild apps/worker/index.ts --bundle --platform=node --target=node24 --format=cjs --outfile=.build/hydra-worker.cjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.2",
+    "csv-parse": "7.0.3",
+    "next": "16.4.6",
+    "openai": "7.65.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.10.0",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.15.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "supabase": "3.4.0",
+    "esbuild": "0.28.2"
+  }
+}

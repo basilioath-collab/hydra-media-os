@@ -1,0 +1,18 @@
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+RUN --mount=type=secret,id=hydra_build_ca,required=false \
+    if [ -s /run/secrets/hydra_build_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/hydra_build_ca; fi; \
+    npm install --global pnpm@11.25.0
+COPY . .
+RUN --mount=type=secret,id=hydra_build_ca,required=false \
+    if [ -s /run/secrets/hydra_build_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/hydra_build_ca; fi; \
+    pnpm install --frozen-lockfile && pnpm build && cp -r apps/web/.next/static apps/web/.next/standalone/apps/web/.next/
+
+FROM node:24-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
+COPY --chown=node:node --from=build /app/apps/web/.next/standalone ./
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s CMD ["node","-e","fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+CMD ["node","apps/web/server.js"]

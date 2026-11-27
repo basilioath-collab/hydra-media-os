@@ -17,6 +17,8 @@ jobs:
       - run: pnpm test
       - run: pnpm test:integration
       - run: pnpm build
+      - run: pnpm build:worker
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - run: node scripts/scan-secrets.mjs
       - run: pnpm audit --audit-level high

@@ -1,0 +1,10 @@
+.git
+**/.next
+**/node_modules
+**/.env*
+test-results
+playwright-report
+supabase/.temp
+supabase/.branches
+
+.build
