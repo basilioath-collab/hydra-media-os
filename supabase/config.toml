@@ -1,0 +1,18 @@
+project_id = "hydra-foundation"
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = false
+[auth.email]
+enable_signup = false
